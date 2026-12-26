@@ -1,13 +1,11 @@
-# The Flemish Voice speech server, for Synology Container Manager (Project) or any Docker host.
-# Put your own secret in a file named .env next to this file:   VOICE_TOKEN=<a long random password>
+# The Flemish Voice speech server, ready-made (ghcr.io/rikkies7/flemish-voice). Paste this into Synology Container Manager
+# (Project -> Create -> Create docker-compose.yml) and put your own secret after VOICE_TOKEN.
 services:
   flemish-voice:
-    build:
-      context: .
-      dockerfile: server/Dockerfile
+    image: ghcr.io/rikkies7/flemish-voice:latest
     container_name: flemish-voice
     restart: unless-stopped
     ports:
-      - "8790:8000"
+      - "8790:8000"          # the NAS port the reverse proxy sends to
     environment:
-      VOICE_TOKEN: ${VOICE_TOKEN:?put VOICE_TOKEN=<your secret> in the .env file next to docker-compose.yml}
+      VOICE_TOKEN: "put-your-own-long-secret-here"

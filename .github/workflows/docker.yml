@@ -30,7 +30,7 @@ jobs:
           file: server/Dockerfile
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
-          tags: ghcr.io/${{ github.repository_owner }}/flemish-voice:latest
+          tags: ghcr.io/rikkies7/flemish-voice:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.description=Flemish Voice: the Piper voice rdh as an MCP speech server for the holographic head

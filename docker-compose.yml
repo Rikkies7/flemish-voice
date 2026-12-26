@@ -1,0 +1,13 @@
+# The Flemish Voice speech server, for Synology Container Manager (Project) or any Docker host.
+# Put your own secret in a file named .env next to this file:   VOICE_TOKEN=<a long random password>
+services:
+  flemish-voice:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: flemish-voice
+    restart: unless-stopped
+    ports:
+      - "8790:8000"
+    environment:
+      VOICE_TOKEN: ${VOICE_TOKEN:?put VOICE_TOKEN=<your secret> in the .env file next to docker-compose.yml}

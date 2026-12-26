@@ -1,0 +1,13 @@
+# The same, built from this repository's files instead of the ready-made image:
+#   docker compose -f docker-compose.build.yml up -d --build      (with VOICE_TOKEN=<your secret> in a file named .env)
+services:
+  flemish-voice:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: flemish-voice
+    restart: unless-stopped
+    ports:
+      - "8790:8000"
+    environment:
+      VOICE_TOKEN: ${VOICE_TOKEN:?put VOICE_TOKEN=<your secret> in the .env file next to this file}

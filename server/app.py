@@ -93,6 +93,8 @@ class NeedsSecret:
 
 
 if __name__ == "__main__":
+    if TOKEN.startswith("put-your-own"):
+        raise SystemExit("Replace put-your-own-long-secret-here after VOICE_TOKEN with your own secret (see the README).")
     if len(TOKEN) < 16:
         raise SystemExit("Set VOICE_TOKEN to a secret of at least 16 characters (see the README).")
     synth("Hallo.", 1)   # the first sentence is slow: warm up before taking requests

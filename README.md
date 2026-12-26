@@ -16,13 +16,13 @@ Claude's artifacts can't load the voice's files, so the head gets the voice from
 - `server/Dockerfile`: the image. GitHub builds it by itself (`.github/workflows/docker.yml`) and keeps it at `ghcr.io/rikkies7/flemish-voice:latest`.
 - `docker-compose.yml`: runs that ready-made image on port 8790. `docker-compose.build.yml` builds it from these files instead.
 
-### On a Synology NAS (DS920+), behind your own domain
+### On a Synology NAS, behind your own domain
 
-The NAS runs the ready-made image. Your domain gives it an HTTPS address on an unusual port, for example `https://voice.example.com:40123`. Claude connects to that address from Anthropic's cloud.
+The NAS runs the ready-made image. A name under your own domain gives it an HTTPS address on an unusual port, for example `https://voice.example.com:40123` (use your own domain and port). Claude connects to that address from Anthropic's cloud.
 
 1. **Start the container.** In Container Manager, go to **Project → Create**. Name it `flemish-voice`, choose an empty folder such as `docker/flemish-voice`, and pick **Create docker-compose.yml**. Paste the contents of `docker-compose.yml` from this repository. Replace `put-your-own-long-secret-here` with your own secret: a long random password, at least 16 characters, for example from your password manager. Then **Next → Done**. Container Manager downloads the image (about 300 MB) and starts it.
 2. **Check it at home.** Open `http://<nas-ip>:8790/health`. It should say `ok`.
-3. **Point a name at your home.** At the company that manages the DNS of example.com, add `voice.example.com`:
+3. **Point a name at your home.** At the company that manages your domain's DNS, add a name such as `voice.example.com`:
    - as a **CNAME** to your Synology DDNS name (for example `yourname.synology.me`, from **Control Panel → External Access → DDNS**), so it follows your home address when that changes;
    - or as an **A record** with your home's public IP address, if that address never changes.
 4. **Certificate.** Under **Control Panel → Security → Certificate → Add**, choose *Get a certificate from Let's Encrypt* for `voice.example.com`. Let's Encrypt checks the name over port 80, so forward port 80 to the NAS while you do this. The NAS renews the certificate the same way every few months. If you already have a certificate for the domain, you can import it there instead.
